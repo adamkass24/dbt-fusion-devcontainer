@@ -1,5 +1,5 @@
 # Use the official Python image as the base image
-FROM python:3.12-slim
+FROM docker.io/python:3.12-slim
 
 # Install system dependencies (i.e. git, curl, xdg-utils)
 RUN apt-get update && apt-get install -y \

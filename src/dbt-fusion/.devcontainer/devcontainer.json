@@ -8,10 +8,15 @@
     }
   },
   "remoteUser": "vscode",
-  // Mount user's .dbt/.ssh folders to access profiles.yml and ssh keys
+  // // Mount user's .dbt/.ssh folders to access profiles.yml and ssh keys
+  // "mounts": [
+  //   "source=${localEnv:HOME}/.dbt,target=/home/vscode/.dbt,type=bind", // Need for dbt-fusion and extension authentication
+  //   "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind" // Mount if git authentication is through SSH keys
+  // ],
+  // Replace mount bindings to be volumes for portability
   "mounts": [
-    "source=${localEnv:HOME}/.dbt,target=/home/vscode/.dbt,type=bind", // Need for dbt-fusion and extension authentication
-    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind" // Mount if git authentication is through SSH keys
+    "source=dbt-config,target=/home/vscode/.dbt,type=volume",
+    "source=ssh-config,target=/home/vscode/.ssh,type=volume"
   ],
   // Workspace configuration
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind,consistency=cached",
